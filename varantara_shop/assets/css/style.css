@@ -1,0 +1,469 @@
+
+/* ========================================
+   PALET WARNA
+   Batu abu-hijau, hijau tua, dan kuningan
+======================================== */
+
+:root {
+    --bg: #ECEDE8;
+    --card: #fff;
+    --ink: #16231F;
+    --muted: #5B665F;
+    --brass: #8A6A22;
+    --line: #D4D7D0;
+    --bad: #9B2C2C;
+}
+
+
+/* ========================================
+   RESET DAN DASAR
+======================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+}
+
+body {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+.logo {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+a {
+    color: inherit;
+}
+
+.wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 28px 18px 60px;
+}
+
+
+/* ========================================
+   NAVIGASI
+======================================== */
+
+.nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    position: relative;
+    padding: 16px 22px;
+    background: var(--ink);
+    color: #fff;
+}
+
+.logo {
+    font-size: 1.5rem;
+    letter-spacing: .18em;
+    text-decoration: none;
+    color: #E3C77A;
+}
+
+.nav nav {
+    display: flex;
+    gap: 22px;
+}
+
+.nav nav a {
+    font-size: .95rem;
+    text-decoration: none;
+}
+
+.nav nav a:hover,
+.nav nav a:focus-visible {
+    color: #E3C77A;
+}
+
+.burger {
+    display: none;
+    padding: 6px 12px;
+    background: none;
+    border: 1px solid #fff5;
+    border-radius: 4px;
+    color: #fff;
+    font: inherit;
+}
+
+
+/* ========================================
+   HERO DAN JUDUL
+======================================== */
+
+.hero {
+    max-width: 640px;
+    padding: 70px 0 50px;
+}
+
+.hero h1 {
+    margin-bottom: 14px;
+    font-size: clamp(2rem, 6vw, 3.4rem);
+}
+
+.hero p {
+    margin-bottom: 24px;
+    color: var(--muted);
+}
+
+.judul {
+    margin: 10px 0 18px;
+    font-size: 1.6rem;
+}
+
+
+/* ========================================
+   TOMBOL
+======================================== */
+
+.btn {
+    display: inline-block;
+    padding: 11px 22px;
+    background: var(--ink);
+    border: 0;
+    border-radius: 3px;
+    color: #fff;
+    text-decoration: none;
+    font: inherit;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: var(--brass);
+}
+
+.btn.ghost {
+    background: none;
+    border: 1px solid var(--ink);
+    color: var(--ink);
+}
+
+.btn.ghost:hover {
+    background: var(--ink);
+    color: #fff;
+}
+
+
+/* ========================================
+   FOKUS AKSESIBILITAS
+======================================== */
+
+:focus-visible {
+    outline: 3px solid var(--brass);
+    outline-offset: 2px;
+}
+
+
+/* ========================================
+   GRID DAN KARTU PRODUK
+======================================== */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 22px;
+    margin-bottom: 30px;
+}
+
+.card {
+    display: block;
+    background: var(--card);
+    border: 1px solid var(--line);
+    text-decoration: none;
+}
+
+.card:hover {
+    border-color: var(--brass);
+}
+
+.thumb {
+    aspect-ratio: 1 / 1;
+    background: #DDE0D8;
+    overflow: hidden;
+}
+
+.thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.noimg {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    color: var(--brass);
+    font: 600 4rem Georgia, serif;
+}
+
+.info {
+    padding: 14px 16px 18px;
+}
+
+.kat {
+    color: var(--brass);
+    font-size: .85rem;
+}
+
+.info h3 {
+    margin: 4px 0 8px;
+    font-size: 1.1rem;
+}
+
+.harga {
+    font-weight: 600;
+}
+
+.harga.besar {
+    margin: 8px 0;
+    font-size: 1.6rem;
+}
+
+
+/* ========================================
+   FORM PENCARIAN DAN FILTER
+======================================== */
+
+.filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.filter input {
+    flex: 1;
+    min-width: 180px;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 10px 12px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    font: inherit;
+}
+
+
+/* ========================================
+   DETAIL PRODUK
+======================================== */
+
+.detail {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 36px;
+    align-items: start;
+}
+
+.detail .big {
+    border: 1px solid var(--line);
+}
+
+.detail h1 {
+    font-size: 2rem;
+}
+
+.detail p {
+    margin-bottom: 14px;
+}
+
+
+/* ========================================
+   FORM ADMIN DAN LOGIN
+======================================== */
+
+.form {
+    max-width: 620px;
+    padding: 28px;
+    background: var(--card);
+    border: 1px solid var(--line);
+}
+
+.form.kecil {
+    max-width: 380px;
+    margin: 40px auto;
+}
+
+.form h1 {
+    margin-bottom: 18px;
+}
+
+.form label {
+    display: block;
+    margin-bottom: 14px;
+    font-size: .95rem;
+}
+
+.form label input,
+.form label select,
+.form label textarea {
+    margin-top: 5px;
+}
+
+.baris {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+
+/* ========================================
+   PREVIEW GAMBAR
+======================================== */
+
+#preview {
+    display: block;
+    max-width: 180px;
+    margin-bottom: 16px;
+    border: 1px solid var(--line);
+}
+
+
+/* ========================================
+   PESAN NOTIFIKASI
+======================================== */
+
+.alert {
+    margin-bottom: 12px;
+    padding: 10px 14px;
+    background: #F6E3E3;
+    border-left: 4px solid var(--bad);
+    color: var(--bad);
+}
+
+.ok {
+    margin-bottom: 14px;
+    padding: 10px 14px;
+    background: #E2EFE4;
+    border-left: 4px solid #1F5A2E;
+    color: #1F5A2E;
+}
+
+
+/* ========================================
+   DASHBOARD ADMIN
+======================================== */
+
+.stat {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.stat div {
+    padding: 18px;
+    background: var(--card);
+    border: 1px solid var(--line);
+}
+
+.stat b {
+    display: block;
+    color: var(--brass);
+    font: 600 2.2rem Georgia, serif;
+}
+
+
+/* ========================================
+   TABEL KELOLA PRODUK
+======================================== */
+
+.scroll {
+    margin-top: 16px;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    background: var(--card);
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    white-space: nowrap;
+}
+
+th {
+    background: #F4F5F1;
+}
+
+.aksi {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.link {
+    padding: 0;
+    background: none;
+    border: 0;
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.danger {
+    color: var(--bad);
+}
+
+
+/* ========================================
+   FOOTER
+======================================== */
+
+.foot {
+    padding: 26px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    text-align: center;
+}
+
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 720px) {
+
+    .burger {
+        display: block;
+    }
+
+    .nav nav {
+        display: none;
+        flex-direction: column;
+        gap: 12px;
+        width: 100%;
+        padding-top: 14px;
+    }
+
+    .nav nav.open {
+        display: flex;
+    }
+
+    .detail {
+        grid-template-columns: 1fr;
+    }
+
+}
